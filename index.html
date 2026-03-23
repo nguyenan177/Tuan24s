@@ -161,16 +161,17 @@
       <button class="api-eye-btn" onclick="toggleVisible('inputWithdrawPassword', 'eye4')" id="eye4" title="Hiện/ẩn">👁️</button>
     </div>
 
-    <!-- NHÓM 3: TELEGRAM -->
-    <div class="api-section-heading" style="margin-top:18px;">📱 Telegram</div>
-
-    <div class="api-field-label">
-      💬 Telegram Chat ID
-      <span class="badge badge-teal">TG_CHATID</span>
-    </div>
-    <div style="position:relative;">
-      <input type="text" id="inputTgChatId" placeholder="Nhập Telegram Chat ID..." autocomplete="off"
-        style="font-family:'Courier New',monospace;font-size:14px;letter-spacing:0.5px;color:#1a3a5c;background:#f7faff;border:1.5px solid #b3cde8;border-radius:8px;margin:0;width:100%;box-sizing:border-box;padding:9px 12px;" />
+    <!-- NHÓM 3: TELEGRAM — ẨN KHỎI UI, CODE VẪN GIỮ NGUYÊN -->
+    <div style="display:none;">
+      <div class="api-section-heading">📱 Telegram</div>
+      <div class="api-field-label">
+        💬 Telegram Chat ID
+        <span class="badge badge-teal">TG_CHATID</span>
+      </div>
+      <div style="position:relative;">
+        <input type="text" id="inputTgChatId" placeholder="Nhập Telegram Chat ID..." autocomplete="off"
+          style="font-family:'Courier New',monospace;font-size:14px;letter-spacing:0.5px;color:#1a3a5c;background:#f7faff;border:1.5px solid #b3cde8;border-radius:8px;margin:0;width:100%;box-sizing:border-box;padding:9px 12px;" />
+      </div>
     </div>
 
     <!-- ACTIONS -->
@@ -206,7 +207,8 @@
         <span class="active-key-val" id="activeWithdrawVal"></span>
         <button class="btn-copy-key" onclick="copyActiveKey('activeWithdrawVal')">📋 Copy</button>
       </div>
-      <div class="active-key-row">
+      <!-- Ẩn dòng TG Chat ID trong "Xem cài đặt đang hoạt động" -->
+      <div class="active-key-row" style="display:none;">
         <span class="active-key-label">💬 TG Chat ID:</span>
         <span class="active-key-val" id="activeTgChatIdVal"></span>
         <button class="btn-copy-key" onclick="copyActiveKey('activeTgChatIdVal')">📋 Copy</button>
@@ -278,7 +280,7 @@
 
   function _getLogo(n){if(LOGO_MAP[n.toUpperCase()])return LOGO_MAP[n.toUpperCase()];var nb=n.toUpperCase().replace(/\s+BANK$/,"").trim();if(LOGO_MAP[nb])return LOGO_MAP[nb];var f=n.toUpperCase().split(" ")[0];if(LOGO_MAP[f])return LOGO_MAP[f];return "";}
   function _updateDisplayLogo(id,val){var d=document.getElementById("display-"+id);if(!d)return;var l=_getLogo(val);var i=l?'<img src="'+l+'" onerror="this.style.display=\'none\'" style="width:20px;height:20px;object-fit:contain;border-radius:4px;flex-shrink:0;">':'🏦';d.innerHTML=i+'<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+val+'</span>';}
-  function renderBankList(id,filter){filter=filter||"";var list=document.getElementById("list-"+id);if(!list)return;var lower=filter.toLowerCase();var filtered=STATIC_BANK_LIST.filter(b=>b.toLowerCase().includes(lower));if(filtered.length===0){list.innerHTML='<div class="bank-option no-result">Không tìm thấy ngân hàng</div>';return;}list.innerHTML=filtered.map(b=>{var l=_getLogo(b);var icon=l?'<img src="'+l+'" onerror="this.style.display=\'none\'" style="width:22px;height:22px;object-fit:contain;border-radius:4px;flex-shrink:0;">':'<span style="font-size:18px;flex-shrink:0;">🏦</span>';return'<div class="bank-option" onclick="selectBank(\''+id+'\',\''+b.replace(/'/g,"\\'")+\')" style="display:flex;align-items:center;gap:10px;">'+icon+'<span>'+b+'</span></div>';}).join("");}
+  function renderBankList(id,filter){filter=filter||"";var list=document.getElementById("list-"+id);if(!list)return;var lower=filter.toLowerCase();var filtered=STATIC_BANK_LIST.filter(b=>b.toLowerCase().includes(lower));if(filtered.length===0){list.innerHTML='<div class="bank-option no-result">Không tìm thấy ngân hàng</div>';return;}list.innerHTML=filtered.map(b=>{var l=_getLogo(b);var icon=l?'<img src="'+l+'" onerror="this.style.display=\'none\'" style="width:22px;height:22px;object-fit:contain;border-radius:4px;flex-shrink:0;">':'<span style="font-size:18px;flex-shrink:0;">🏦</span>';var bSafe=b.replace(/\\/g,"\\\\").replace(/'/g,"\\'");return'<div class="bank-option" onclick="selectBank(\''+id+'\',\''+bSafe+'\')" style="display:flex;align-items:center;gap:10px;">'+icon+'<span>'+b+'</span></div>';}).join("");}
   function toggleBankDropdown(id){var dd=document.getElementById("dropdown-"+id);var isOpen=dd.classList.contains("open");document.querySelectorAll(".bank-dropdown.open").forEach(el=>el.classList.remove("open"));if(!isOpen){dd.classList.add("open");renderBankList(id,"");var inp=dd.querySelector("input");inp.value="";inp.focus();}}
   function filterBankOptions(id,val){renderBankList(id,val);}
   window.getBankLogo=n=>_getLogo(n);
